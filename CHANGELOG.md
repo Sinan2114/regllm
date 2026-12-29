@@ -27,6 +27,8 @@ All notable changes to this project are recorded here.
 
 ### Fixed
 
+- Build identifies a source file and asks for its containing directory (#301).
+
 - A record whose metadata.source_urls is not a string or a list of strings fails with a schema error instead of a traceback on export (#294).
 - A crosswalk that lists the same source and target pair twice is rejected, naming both lines (#298).
 
