@@ -371,6 +371,21 @@ def test_file_as_source_names_the_containing_directory_requirement(tmp_path):
     assert "directory" in str(exc.value)
 
 
+def test_unsupported_directory_names_supported_file_types(tmp_path):
+    (tmp_path / "rule.markdown").touch()
+    with pytest.raises(SourceError, match="no provisions") as exc:
+        list(LocalTextAdapter(tmp_path).provisions())
+    assert str(tmp_path) in str(exc.value)
+    assert ".md" in str(exc.value)
+
+
+def test_supported_provision_with_unrelated_file(tmp_path):
+    (tmp_path / "rule.pdf").touch()
+    (tmp_path / "rule.md").write_text(FRONT.format(pid="rule", body="A sample provision."))
+    (provision,) = LocalTextAdapter(tmp_path).provisions()
+    assert provision.provision_id == "rule"
+
+
 def test_missing_directory(tmp_path):
     with pytest.raises(SourceError, match="not found"):
         list(LocalTextAdapter(tmp_path / "nope").provisions())

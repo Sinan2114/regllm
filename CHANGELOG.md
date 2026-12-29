@@ -32,6 +32,7 @@ All notable changes to this project are recorded here.
 - A crosswalk file with an unknown key, such as a misspelt source_hash, is rejected instead of the key being ignored (#311).
 - A repeated --articles option keeps every value instead of only the last one (#302).
 - Build identifies a source file and asks for its containing directory (#301).
+- Build reports a source directory that holds no readable provision files, naming the file types it reads (#303).
 
 - A record whose metadata.source_urls is not a string or a list of strings fails with a schema error instead of a traceback on export (#294).
 - A crosswalk that lists the same source and target pair twice is rejected, naming both lines (#298).

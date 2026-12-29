@@ -9,7 +9,7 @@ import regllm.generate.llm as llm
 import regllm.pipeline as pipeline
 from regllm.checks import CheckFailure, CheckReport
 from regllm.cli import main
-from regllm.errors import EmptyOutputError
+from regllm.errors import EmptyOutputError, SourceError
 from regllm.generate import TemplateConfig
 from regllm.generate.templates import TemplateGenerator
 from regllm.pipeline import BuildConfig, assign_splits, build
@@ -87,7 +87,7 @@ def test_cli_build_names_eval_fraction_flag(examples_dir, tmp_path, capsys, valu
 
 
 def test_empty_source_fails_loudly(tmp_path):
-    with pytest.raises(EmptyOutputError, match="no provisions"):
+    with pytest.raises(SourceError, match="no provisions"):
         build([LocalTextAdapter(tmp_path)])
 
 
@@ -210,6 +210,13 @@ def test_cli_out_below_a_file(examples_dir, tmp_path, capsys):
     assert main(["build", str(examples_dir), "-o", str(tmp_path / "outfile" / "sub")]) == 1
     err = capsys.readouterr().err
     assert err.startswith("regllm: error: ") and err.count("\n") == 1
+
+
+def test_build_reports_empty_source_even_with_valid_corpus(examples_dir, tmp_path, capsys):
+    source = tmp_path / "other"
+    source.mkdir()
+    assert main(["build", str(examples_dir), str(source), "-o", str(tmp_path / "out")]) == 1
+    assert str(source) in capsys.readouterr().err
 
 
 def test_cli_build_empty_dir_exits_nonzero(tmp_path, capsys):

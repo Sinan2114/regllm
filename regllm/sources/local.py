@@ -107,6 +107,10 @@ class LocalTextAdapter:
                 seen[prov.provision_id] = path
                 yield prov
 
+        if not seen:
+            suffixes = ", ".join((*TEXT_SUFFIXES, *JSON_SUFFIXES))
+            raise SourceError(f"no provisions found in {self.root}; supported files: {suffixes}")
+
     # ------------------------------------------------------------------ helpers
 
     def _build(self, data: dict[str, Any], path: Path, referenced: set[Path]) -> Provision:
